@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derin Su Altı Canlıları</title>
+<meta name="description" content="Derin deniz nedir, okyanusun katmanları, hidrotermal bacalar, fener balığı, dev kalamar ve Mariana Çukuru. 12. sınıf bilişim projesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--surface:#0F7A8F;--deep:#07263E;--abyss:#020B14;--text:#E6F2F6;--muted:#9DBBC6;--glow:#5CF0D8;--line:rgba(230,242,246,.2);
+--head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:1.2rem;line-height:1.7;color:var(--text);background:linear-gradient(180deg,var(--surface) 0,var(--deep) 18%,var(--abyss) 60%,#000 100%)}
+a{color:var(--glow)}
+a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.015em}
+h1{font-size:clamp(3rem,11vw,8rem);font-weight:800}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;margin-bottom:1.2rem}
+h3{font-size:1.45rem;font-weight:700;margin-bottom:.4rem}
+p+p{margin-top:1.1rem}
+.lead{font-size:1.4rem;line-height:1.55}
+
+.gauge{position:fixed;right:.9rem;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:.5rem;font:700 .85rem var(--head)}
+.gauge .bar{width:4px;height:36vh;background:var(--line);border-radius:4px;position:relative}
+.gauge .fill{position:absolute;left:0;top:0;width:100%;height:0;background:var(--glow);border-radius:4px}
+.gauge output{min-width:4.6rem;text-align:center}
+
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:6rem 1.25rem 4rem;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(255,255,255,.35),transparent 70%)}
+header>div{max-width:68rem;margin:0 auto;width:100%}
+header p{font-size:1.5rem;max-width:34rem;margin-top:1.5rem}
+header .meta{font-size:1rem;color:var(--text);opacity:.8;margin-top:3rem}
+
+.sec{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;max-width:68rem;margin:0 auto;padding:6rem 1.25rem}
+.tag{font:700 1rem var(--head);color:var(--glow);position:sticky;top:2rem;align-self:start;border-top:2px solid var(--glow);padding-top:.5rem}
+.tag small{display:block;font:400 .85rem var(--body);color:var(--muted);margin-top:.15rem}
+.body{max-width:46rem}
+.body.w{max-width:none}
+
+.facts{list-style:none;padding:0;margin-top:1.8rem;border-top:1px solid var(--line)}
+.facts li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+.facts b{font-family:var(--head);color:var(--glow)}
+
+figure{margin:2.2rem 0;position:relative;aspect-ratio:16/9;border:1px dashed var(--line);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.95rem;padding:1rem}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:.5rem .8rem;background:rgba(2,11,20,.78);color:var(--text);font-size:.85rem;text-align:left}
+figure.noimg figcaption{display:none}
+
+.zone{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:1.3rem 0 1.3rem 1.1rem;border-top:1px solid var(--line);border-left:6px solid var(--c)}
+.zone .d{font:700 1.1rem var(--head);color:var(--glow)}
+.zone p{margin:0}
+
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0;border-top:1px solid var(--line)}
+.cr:nth-of-type(even) figure{order:2}
+.cr figure{margin:0;aspect-ratio:4/3}
+.cr .l{font-size:.95rem;color:var(--muted);margin-bottom:.8rem}
+
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem;margin:2.2rem 0}
+.cmp div{border-top:2px solid var(--glow);padding-top:.7rem}
+.cmp strong{display:block;font:800 2.6rem/1 var(--head);color:var(--glow)}
+.cmp span{font-size:1rem;color:var(--muted)}
+
+.note{border-left:3px solid var(--glow);padding:.2rem 0 .2rem 1.1rem;margin-top:2rem;color:var(--muted)}
+footer{max-width:68rem;margin:0 auto;padding:4rem 1.25rem 5rem;color:var(--muted);font-size:1rem;border-top:1px solid var(--line)}
+footer ul{padding-left:1.2rem;margin:.6rem 0 1.5rem}
+
+@media (max-width:820px){
+ .sec{grid-template-columns:1fr;padding:4rem 1.25rem;gap:1rem}
+ .tag{position:static;display:flex;gap:.6rem;align-items:baseline;border-top:0;border-bottom:2px solid var(--glow);padding:0 0 .4rem}
+ .tag small{margin:0}
+ .cr{grid-template-columns:1fr;gap:1.2rem}
+ .cr:nth-of-type(even) figure{order:0}
+ .zone{grid-template-columns:1fr;gap:.2rem}
+ .gauge{right:.3rem;font-size:.7rem}.gauge .bar{height:26vh}.gauge output{min-width:3.4rem}
+ body{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<aside class="gauge" aria-hidden="true"><output id="metre">0 m</output><div class="bar"><div class="fill" id="fill"></div></div></aside>
+
+<header id="top"><div>
+  <h1>Derin su altı canlıları</h1>
+  <p>Güneşin ulaşamadığı yerde de hayat var. Aşağı kaydırdıkça sağdaki sayaç derinliği gösteriyor, biz de dibe doğru iniyoruz.</p>
+  <p class="meta">Hazırlayan: ERALP ZORLU &nbsp;|&nbsp; 12/A &nbsp;|&nbsp; Bilişim Teknolojileri</p>
+</div></header>
+
+<main>
+<section class="sec" id="nedir">
+  <div class="tag">0 m<small>Başlangıç</small></div>
+  <div class="body">
+    <h2>Derin deniz nedir?</h2>
+    <p class="lead">Okyanuslar Dünya'nın yaklaşık %70'ini kaplıyor ve ortalama derinlikleri 3.700 metre civarında. Yani okyanusun büyük kısmı aslında derin deniz.</p>
+    <p>Derin deniz dediğimizde genelde 200 metreden sonrasını kastederiz. Bu derinlikten itibaren güneş ışığı yeterince ulaşamaz, fotosentez yapılamaz ve ortam hızla soğur. Bu yüzden orası bizim bildiğimiz yaşam alanlarından çok farklıdır.</p>
+    <p>Dünya'daki en büyük yaşam alanı burası olmasına rağmen en az tanıdığımız yer de yine burası. Okyanus tabanının büyük bölümü hâlâ ayrıntılı olarak haritalanmadı, her sefer yeni bir tür bulunuyor.</p>
+    <ul class="facts">
+      <li><b>Işık:</b> 200 metreden sonra çok azalır, 1000 metreden sonra insan gözü hiçbir şey göremez.</li>
+      <li><b>Sıcaklık:</b> Çoğu yerde 2-4 °C civarındadır.</li>
+      <li><b>Basınç:</b> Her 10 metrede yaklaşık 1 atmosfer artar. En derinde yüzeydeki basıncın yaklaşık 1000 katına çıkar.</li>
+    </ul>
+    <figure><span>images/derin-okyanus.jpg</span><img src="images/derin-okyanus.jpg" alt="Karanlık derin okyanus"><figcaption>Derin okyanus (kaynak: ......)</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="katmanlar">
+  <div class="tag">0 - 6000+ m<small>Katmanlar</small></div>
+  <div class="body">
+    <h2>Okyanusun katmanları</h2>
+    <p class="lead">Bilim insanları okyanusu derinliğe, ışığa ve sıcaklığa göre beş bölgeye ayırıyor. Aşağı indikçe her şey zorlaşıyor.</p>
+    <div style="margin-top:2rem">
+      <div class="zone" style="--c:#4FC3D8"><span class="d">0 - 200 m</span><p><strong>Epipelajik (ışıklı bölge).</strong> Güneş ışığı burada yeterli olduğu için yosunlar ve plankton fotosentez yapabilir. Balıkların, deniz kaplumbağalarının ve yunusların çoğu bu bölgede yaşar.</p></div>
+      <div class="zone" style="--c:#2A8DB0"><span class="d">200 - 1000 m</span><p><strong>Mezopelajik (alacakaranlık bölgesi).</strong> Işık çok azdır ve fotosentez yapılamaz. Birçok canlı burada geceleri yüzeye çıkıp beslenir, gün doğunca tekrar iner.</p></div>
+      <div class="zone" style="--c:#1D5E86"><span class="d">1000 - 4000 m</span><p><strong>Batipelajik (gece bölgesi).</strong> Güneş ışığı yoktur. Tek ışık canlıların kendi ürettiği ışıktır. Fener balığı ve vampir kalamarı gibi canlılar buradadır.</p></div>
+      <div class="zone" style="--c:#143D63"><span class="d">4000 - 6000 m</span><p><strong>Abisopelajik (uçurum bölgesi).</strong> Su donma noktasına yakındır ve basınç çok yüksektir. Okyanus tabanının büyük bölümü bu derinliktedir.</p></div>
+      <div class="zone" style="--c:#0A2240"><span class="d">6000 m ve altı</span><p><strong>Hadopelajik (çukur bölgesi).</strong> Adını yeraltı dünyasının tanrısı Hades'ten alır. Sadece okyanus çukurlarında bulunur, Mariana Çukuru da buradadır.</p></div>
+    </div>
+    <figure><span>images/okyanus-katmanlari.jpg</span><img src="images/okyanus-katmanlari.jpg" alt="Okyanus katmanlarını gösteren şema"><figcaption>Okyanus katmanları şeması (kaynak: ......)</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="hayatta-kalma">
+  <div class="tag">1000 m<small>Uyum</small></div>
+  <div class="body">
+    <h2>Nasıl hayatta kalıyorlar?</h2>
+    <p class="lead">Karanlık, soğuk, ezici basınç ve az yiyecek. Derin deniz canlıları bu şartlara öyle iyi uyum sağlamış ki yüzeye çıkarılınca yaşayamıyorlar.</p>
+    <h3 style="margin-top:2rem">Kendi ışıklarını üretirler</h3>
+    <p>Buna biyolüminesans denir. Canlının vücudundaki kimyasal tepkimeler ya da içinde yaşayan bakteriler ışık üretir. Yapılan bir araştırmaya göre açık sudaki canlıların dörtte üçünden fazlası ışık üretebiliyor. Bu ışığı avı çekmek, eş bulmak, düşmanı şaşırtmak ve birbirleriyle haberleşmek için kullanıyorlar.</p>
+    <h3 style="margin-top:2rem">Yiyecek bulmak zordur</h3>
+    <p>Derinde güneş olmadığı için bitki yoktur. Besin yukarıdan gelir. Ölen planktonlar, balıklar ve diğer canlılardan kalan parçacıklar kar gibi dibe doğru yağar, buna "deniz karı" denir. Büyük bir balina öldüğünde ise vücudu dibe batar ve yıllarca yüzlerce canlıya yemek olur. Yiyecek az olduğu için birçok canlı yavaş hareket eder, enerji harcamaz ve önüne gelen her şeyi yiyebilir.</p>
+    <h3 style="margin-top:2rem">Basınca dayanırlar</h3>
+    <p>Bu canlıların çoğunun içinde hava dolu boşluklar yoktur. Vücutları büyük oranda su ve jelatinimsi dokulardan oluştuğu için basınç onları ezemez. Bu yüzden derinden çıkarılınca bazılarının vücudu dağılır.</p>
+    <figure><span>images/biyolumines.jpg</span><img src="images/biyolumines.jpg" alt="Işık saçan derin deniz canlısı"><figcaption>Işık saçan bir canlı (kaynak: ......)</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="baca">
+  <div class="tag">2500 m<small>Hidrotermal bacalar</small></div>
+  <div class="body">
+    <h2>Güneşsiz ekosistem</h2>
+    <p class="lead">1977'de bilim insanları Galapagos'un yakınında deniz dibinde sıcak su püsküren bacalar buldu. Etraflarında şaşırtıcı bir şekilde yaşam dolu bir dünya vardı.</p>
+    <p>Bu bacalardan çıkan su, yerkabuğunun altından gelir ve içinde hidrojen sülfür gibi kimyasallar bulunur. Bazı bakteriler bu kimyasallardan enerji üretir. Buna güneş ışığıyla yapılan fotosentez yerine <em>kemosentez</em> denir.</p>
+    <p>Bakteriler besin zincirinin en altını oluşturur. Onları yiyen ya da onlarla birlikte yaşayan dev boru solucanları, midyeler, karidesler ve yengeçler bacaların etrafında koloniler kurar. Yani yaşamın sadece güneşe bağlı olmadığını bu bacalar bize gösterdi.</p>
+    <figure><span>images/hidrotermal.jpg</span><img src="images/hidrotermal.jpg" alt="Hidrotermal baca ve boru solucanları"><figcaption>Hidrotermal baca (kaynak: ......)</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="canlilar">
+  <div class="tag">1000 - 7000 m<small>Canlılar</small></div>
+  <div class="body w">
+    <h2>İlginç canlılar</h2>
+    <p class="lead" style="max-width:46rem">Derinde yaşayan canlıların birçoğu yüzeydekilere hiç benzemiyor. İşte en çok bilinenlerden beşi.</p>
+
+    <article class="cr">
+      <figure><span>images/fener-baligi.jpg</span><img src="images/fener-baligi.jpg" alt="Fener balığı"><figcaption>Fener balığı (kaynak: ......)</figcaption></figure>
+      <div><h3>Fener balığı</h3><p class="l">Yaklaşık 1000 - 2000 m</p>
+      <p>Başının üstünden sarkan çubuğun ucunda ışık saçan bir yem taşır. Bu ışığı üreten şey, yemin içinde yaşayan bakterilerdir. Merak edip yaklaşan balığı keskin dişli koca ağzıyla yakalar. Bazı türlerde erkek dişiden çok küçüktür ve dişiye yapışarak yaşar.</p></div>
+    </article>
+    <article class="cr">
+      <figure><span>images/dev-kalamar.jpg</span><img src="images/dev-kalamar.jpg" alt="Dev kalamar"><figcaption>Dev kalamar (kaynak: ......)</figcaption></figure>
+      <div><h3>Dev kalamar</h3><p class="l">Yaklaşık 300 - 1000 m</p>
+      <p>13 metreye kadar uzadığı bildirilen dev kalamar, bilinen en büyük omurgasızlardan biri. Gözleri futbol topu kadar olabilir, bu sayede çok az ışıkta bile avını ve düşmanı (ispermeçet balinasını) görebilir. Doğal ortamında ilk kez 2012'de Japonya açıklarında görüntülendi.</p></div>
+    </article>
+    <article class="cr">
+      <figure><span>images/vampir-kalamari.jpg</span><img src="images/vampir-kalamari.jpg" alt="Vampir kalamarı"><figcaption>Vampir kalamarı (kaynak: ......)</figcaption></figure>
+      <div><h3>Vampir kalamarı</h3><p class="l">Yaklaşık 600 - 1200 m</p>
+      <p>Adı korkutucu ama boyu sadece 30 santimetre civarı. Aslında ne kalamar ne de ahtapottur, kendi grubunun tek canlısıdır. Oksijenin çok az olduğu sularda yaşar. Tehlike anında kollarından ışık saçan bir mukus bulutu salıp kaçar.</p></div>
+    </article>
+    <article class="cr">
+      <figure><span>images/dumbo.jpg</span><img src="images/dumbo.jpg" alt="Dumbo ahtapotu"><figcaption>Dumbo ahtapotu (kaynak: ......)</figcaption></figure>
+      <div><h3>Dumbo ahtapotu</h3><p class="l">Binlerce metre derinlik</p>
+      <p>Başının iki yanındaki kulak gibi yüzgeçlere bakarak Disney'in fil karakteri Dumbo'dan adını almıştır. Bu yüzgeçleri çırparak suda süzülür. Bilinen en derinde yaşayan ahtapotlar arasındadır.</p></div>
+    </article>
+    <article class="cr">
+      <figure><span>images/gulper.jpg</span><img src="images/gulper.jpg" alt="Gulper yılanbalığı"><figcaption>Gulper yılanbalığı (kaynak: ......)</figcaption></figure>
+      <div><h3>Gulper yılanbalığı</h3><p class="l">Yaklaşık 500 - 3000 m</p>
+      <p>Pelikan balığı olarak da bilinir. Vücuduna göre devasa bir ağzı vardır ve kendinden büyük av yutabilir. Yiyecek çok az bulunduğu için bulduğu her fırsatı değerlendirir. Kuyruğunun ucunda ışık saçan bir bölüm vardır.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="mariana">
+  <div class="tag">~10.900 m<small>En dip</small></div>
+  <div class="body">
+    <h2>Mariana Çukuru</h2>
+    <p class="lead">Pasifik Okyanusu'nda, Filipinler'in doğusunda yer alan bu çukur Dünya'nın bilinen en derin yeri. En derin noktasına Challenger Deep deniyor.</p>
+    <div class="cmp">
+      <div><strong>~10.900 m</strong><span>Challenger Deep'in derinliği</span></div>
+      <div><strong>8.849 m</strong><span>Everest'in yüksekliği. Everest'i çukura koysan tepesinin üstünde yine 2 km su kalır.</span></div>
+      <div><strong>~1000 kat</strong><span>Dipteki basıncın yüzeye göre artışı</span></div>
+    </div>
+    <p>1960'ta Jacques Piccard ve Don Walsh, Trieste adlı denizaltıyla dibe inen ilk insanlar oldu. Daha sonra 2012'de yönetmen James Cameron tek başına dibe indi. Bu kadar derinde bile bilim insanları küçük kabuklular, deniz hıyarları ve mikroorganizmalar gördü.</p>
+    <p>Maalesef insan etkisi de oraya ulaşmış durumda. Araştırmacılar okyanus çukurlarında yaşayan canlıların vücutlarında plastik parçaları buldu.</p>
+    <figure><span>images/mariana.jpg</span><img src="images/mariana.jpg" alt="Mariana Çukuru derinlik şeması"><figcaption>Mariana Çukuru (kaynak: ......)</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="sonuc">
+  <div class="tag">Dip<small>Sonuç</small></div>
+  <div class="body">
+    <h2>Neden önemli?</h2>
+    <p class="lead">Derin deniz zorlu şartlara rağmen canlılarla dolu ve her yeni dalışta bilinmeyen bir tür bulunuyor.</p>
+    <p>Bu canlılar bize yaşamın sandığımızdan çok daha farklı yerlerde var olabileceğini gösteriyor. Hidrotermal bacalardaki bakteriler, başka gezegenlerde yaşam arayan bilim insanlarına da ipucu veriyor.</p>
+    <p>Ama bu yaşam tehdit altında. Okyanus kirliliği, aşırı avlanma ve deniz dibindeki madenleri çıkarmayı hedefleyen derin deniz madenciliği bu hassas ortamı bozabilir. Yaşadığımız yerden uzak olsa da derin denizi korumak hepimizin işi.</p>
+    <p class="note">Dinlediğiniz için teşekkürler.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>Kaynaklar</strong>
+  <ul>
+    <li>NOAA Ocean Exploration (oceanexplorer.noaa.gov)</li>
+    <li>National Geographic</li>
+    <li>Smithsonian Ocean (ocean.si.edu)</li>
+    <li>Woods Hole Oceanographic Institution (whoi.edu)</li>
+  </ul>
+  <a href="#top">Yüzeye dön</a>
+</footer>
+
+<script>
+(function(){
+  var M=10900,m=document.getElementById('metre'),f=document.getElementById('fill');
+  function u(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+    m.textContent=Math.round(p*M/10)*10+' m';f.style.height=p*100+'%'}
+  addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+  document.querySelectorAll('figure img').forEach(function(i){
+    function x(){i.parentNode.classList.add('noimg');i.remove()}
+    if(i.complete&&!i.naturalWidth)x();else i.addEventListener('error',x);
+  });
+})();
+</script>
+</body>
+</html>
